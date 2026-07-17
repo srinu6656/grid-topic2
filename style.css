@@ -1,0 +1,119 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+}
+header {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover,
+nav a:focus {
+    text-decoration: underline;
+}
+.grid-container {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+
+    grid-template-areas:
+        "about projects skills"
+        "experience education contact";
+
+    gap: 20px;
+    padding: 20px;
+}
+.grid-container section {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.about {
+    grid-area: about;
+}
+
+.projects {
+    grid-area: projects;
+}
+
+.skills {
+    grid-area: skills;
+}
+
+.experience {
+    grid-area: experience;
+}
+
+.education {
+    grid-area: education;
+}
+
+.contact {
+    grid-area: contact;
+}
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+@media (max-width: 900px) {
+
+    .grid-container {
+
+        grid-template-columns: 1fr 1fr;
+
+        grid-template-areas:
+            "about about"
+            "projects skills"
+            "experience education"
+            "contact contact";
+    }
+
+}
+@media (max-width: 600px) {
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .grid-container {
+
+        grid-template-columns: 1fr;
+
+        grid-template-areas:
+            "about"
+            "projects"
+            "skills"
+            "experience"
+            "education"
+            "contact";
+    }
+
+}
